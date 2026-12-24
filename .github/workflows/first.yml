@@ -11,12 +11,22 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3 # This action checks out your repository under $GITHUB_WORKSPACE, so your workflow can access it.
+        #with:
+          #node-version: 24 # This specifies the Node.js version to use for the workflow.
+          #cache: npm # This enables caching for npm dependencies to speed up subsequent runs.
+
+      - name: "Node.js version"
+        uses: actions/setup-node@v3 # This action sets up a Node.js environment for use in actions by downloading and caching the specified version.
         with:
-          node-version: 24 # This specifies the Node.js version to use for the workflow.
+          node-version: 24 # This specifies the Node.js version to set up.
           cache: npm # This enables caching for npm dependencies to speed up subsequent runs.
+        #run: node -v # This command prints the Node.js version to the console, useful for debugging and ensuring the correct version is being used.
 
       - name: Install dependencies
         run: npm install # This command installs the dependencies defined in your package.json file.
 
+      - name: Run Eslint
+        run: npm run lint # This command runs the lint script defined in your package.json file, typically used to analyze code for potential errors and enforce coding standards.
+        
       - name: make react build
         run: npm run build # This command runs the build script defined in your package.json file, typically used to create a production-ready build of your React application.
