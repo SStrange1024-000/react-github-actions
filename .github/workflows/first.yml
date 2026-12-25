@@ -33,3 +33,10 @@ jobs:
         
       - name: make react build
         run: npm run build # This command runs the build script defined in your package.json file, typically used to create a production-ready build of your React application.
+
+      - name: Create Artficats
+        uses: actions/upload-artifact@v3 # This action uploads artifacts from your workflow to be available for download later.
+        with:
+          name: react-build-artifacts # This specifies the name of the artifact to be uploaded.
+          path: dist/ # This specifies the path to the files to be uploaded as artifacts.
+          retention-days: 7 # This specifies the number of days to retain the uploaded artifacts before they are automatically deleted.
