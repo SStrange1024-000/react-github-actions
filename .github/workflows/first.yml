@@ -27,6 +27,9 @@ jobs:
 
       - name: Run Eslint
         run: npm run lint # This command runs the lint script defined in your package.json file, typically used to analyze code for potential errors and enforce coding standards.
+
+      - name: run test cases
+        run: npm run test # This command runs the test script defined in your package.json file, typically used to execute unit tests for your application.
         
       - name: make react build
         run: npm run build # This command runs the build script defined in your package.json file, typically used to create a production-ready build of your React application.
