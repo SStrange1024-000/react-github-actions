@@ -93,4 +93,4 @@ jobs:
         run: npm install -g vercel # This command installs the Vercel CLI globally on the runner, allowing you to deploy your application to Vercel.
       
       - name: Deployment on vercel
-        run: vercel --prod --yes --token="${{VERCEL_TOKEN}}"
+        run: vercel --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
