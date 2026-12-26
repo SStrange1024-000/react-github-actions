@@ -1,9 +1,8 @@
 name: Second Workflow
-on: 
-  push:
-  pull_request:
-     branches: # branches to trigger the workflow on pull requests. Uncomment and specify branches if needed.
-       - main
+on: workflow_dispatch
+  #pull_request:
+  #  branches: # branches to trigger the workflow on pull requests. Uncomment and specify branches if needed.
+  #    - main
 
 jobs: 
   lint-job:
