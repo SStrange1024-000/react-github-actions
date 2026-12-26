@@ -81,3 +81,16 @@ jobs:
           name: react-build-artifacts # This specifies the name of the artifact to be uploaded.
           path: dist/ # This specifies the path to the files to be uploaded as artifacts.
           retention-days: 7 # This specifies the number of days to retain the uploaded artifacts before they are automatically deleted.
+
+  Deploy-job:
+    needs: [lint-job, test-job, Build-job]
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v3 # This action checks out your repository under $GITHUB_WORKSPACE, so your workflow can access it.
+        
+      - name: "Install vercel"
+        run: npm install -g vercel # This command installs the Vercel CLI globally on the runner, allowing you to deploy your application to Vercel.
+      
+      - name: Deployment on vercel
+        run: vercel --prod --yes --token="&{{VERCEL_TOKEN}}"
