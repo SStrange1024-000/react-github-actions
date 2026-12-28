@@ -1,0 +1,96 @@
+name: Third Workflow
+on: 
+  push:
+  pull_request:
+     branches: # branches to trigger the workflow on pull requests. Uncomment and specify branches if needed.
+       - main
+
+jobs: 
+  lint-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3 # This action checks out your repository under $GITHUB_WORKSPACE, so your workflow can access it.
+        #with:
+          #node-version: 24 # This specifies the Node.js version to use for the workflow.
+          #cache: npm # This enables caching for npm dependencies to speed up subsequent runs.
+
+      - name: "Node.js version"
+        uses: actions/setup-node@v3 # This action sets up a Node.js environment for use in actions by downloading and caching the specified version.
+        with:
+          node-version: 24 # This specifies the Node.js version to set up.
+          cache: npm # This enables caching for npm dependencies to speed up subsequent runs.
+        #run: node -v # This command prints the Node.js version to the console, useful for debugging and ensuring the correct version is being used.
+
+      - name: Install dependencies
+        run: npm install # This command installs the dependencies defined in your package.json file.
+
+      - name: Run Eslint
+        run: npm run lint # This command runs the lint script defined in your package.json file, typically used to analyze code for potential errors and enforce coding standards.
+
+
+  test-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3 # This action checks out your repository under $GITHUB_WORKSPACE, so your workflow can access it.
+        #with:
+          #node-version: 24 # This specifies the Node.js version to use for the workflow.
+          #cache: npm # This enables caching for npm dependencies to speed up subsequent runs.
+
+      - name: "Node.js version"
+        uses: actions/setup-node@v3 # This action sets up a Node.js environment for use in actions by downloading and caching the specified version.
+        with:
+          node-version: 24 # This specifies the Node.js version to set up.
+          cache: npm # This enables caching for npm dependencies to speed up subsequent runs.
+        #run: node -v # This command prints the Node.js version to the console, useful for debugging and ensuring the correct version is being used.
+
+      - name: Install dependencies
+        run: npm install # This command installs the dependencies defined in your package.json file.
+
+      - name: run test cases
+        run: npm run test # This command runs the test script defined in your package.json file, typically used to execute unit tests for your application.
+  
+  
+  Build-job:
+    needs: [lint-job, test-job]
+    runs-on: ubuntu-latest
+
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }} # This sets an environment variable
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }} # This sets an environment variable
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3 # This action checks out your repository under $GITHUB_WORKSPACE, so your workflow can access it.
+        #with:
+          #node-version: 24 # This specifies the Node.js version to use for the workflow.
+          #cache: npm # This enables caching for npm dependencies to speed up subsequent runs.
+
+      - name: "Node.js version"
+        uses: actions/setup-node@v3 # This action sets up a Node.js environment for use in actions by downloading and caching the specified version.
+        with:
+          node-version: 24 # This specifies the Node.js version to set up.
+          cache: npm # This enables caching for npm dependencies to speed up subsequent runs.
+        #run: node -v # This command prints the Node.js version to the console, useful for debugging and ensuring the correct version is being used.
+
+      - name: Install dependencies
+        run: npm install # This command installs the dependencies defined in your package.json file.
+   
+      - name: make react build
+        run: npm run build # This command runs the build script defined in your package.json file, typically used to create a production-ready build of your React application.
+
+      - name: Create Artficats
+        uses: actions/upload-artifact@v4 # This action uploads artifacts from your workflow to be available for download later.
+        with:
+          name: react-build-artifacts # This specifies the name of the artifact to be uploaded.
+          path: dist/ # This specifies the path to the files to be uploaded as artifacts.
+          retention-days: 7 # This specifies the number of days to retain the uploaded artifacts before they are automatically deleted.
+      
+      - name: "Install vercel"
+        run: npm install -g vercel # This command installs the Vercel CLI globally on the runner, allowing you to deploy your application to Vercel.
+      
+      - name: Deployment on vercel
+        run: vercel deploy dist --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
+
+  
